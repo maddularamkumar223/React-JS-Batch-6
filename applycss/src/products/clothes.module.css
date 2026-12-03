@@ -1,0 +1,28 @@
+.container {
+  /* border: solid red; */
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+}
+
+.productContainer {
+  border: solid green;
+  width: 200px;
+  border-radius: 20px;
+  padding: 10px;
+  button {
+    width: 100%;
+    padding: 8px;
+    border-radius: 20px;
+    font-size: 20px;
+    font-weight: 500;
+    background-color: navy;
+    color: white;
+  }
+}
+.high {
+  color: green;
+}
+.low {
+  color: red;
+}
