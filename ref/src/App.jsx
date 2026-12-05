@@ -1,5 +1,6 @@
 import React, { useRef } from "react";
 import Login from "./Login";
+import Music from "./Music";
 const App = () => {
   let inputRef = useRef();
   let handleRef = (e) => {
@@ -12,7 +13,8 @@ const App = () => {
       <input type="text" ref={inputRef} />
       <button onClick={handleRef}>Submit</button> */}
 
-      <Login />
+      {/* <Login /> */}
+      <Music />
     </div>
   );
 };
