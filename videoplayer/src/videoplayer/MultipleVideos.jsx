@@ -8,24 +8,27 @@ const MultipleVideos = () => {
     {
       id: 1,
       path: Video1,
-    },{
-        id:2,
-        path:Video2
-    },{
-        id:3,
-        path:Video3
-    },{
-        id:4,
-        path:Video4
-    }
-  ];
-  return <div>
+    },
     {
-        videosData.map(video =>{
-            return <Video videoPath={video.path}/>
-        })
-    }
-  </div>;
+      id: 2,
+      path: Video2,
+    },
+    {
+      id: 3,
+      path: Video3,
+    },
+    {
+      id: 4,
+      path: Video4,
+    },
+  ];
+  return (
+    <div>
+      {videosData.map((video, index) => {
+        return <Video videoPath={video.path} index={index} key={index} />;
+      })}
+    </div>
+  );
 };
 
 export default MultipleVideos;
