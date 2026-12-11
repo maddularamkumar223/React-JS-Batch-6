@@ -3,7 +3,7 @@ import Video2 from "../../public/peddi--ram-charan--buchi-babu--janhvi--ar-rahma
 import Video3 from "../../public/tamasha--alka-yagnik-arijit-singh--lyrics-song---agar-tum-saath-ho.mp4";
 import Video4 from "../../public/video-song--the-paradise--nani-kayadu-lohar--anirudh-ravichander--srikanth---anjaana-anjaani.mp4";
 import Video from "../component/Video";
-const MultipleVideos = () => {
+const MultipleVideos = ({updateSingleSong}) => {
   let videosData = [
     {
       id: 1,
@@ -25,7 +25,7 @@ const MultipleVideos = () => {
   return (
     <div>
       {videosData.map((video, index) => {
-        return <Video videoPath={video.path} index={index} key={index} />;
+        return <Video videoPath={video.path} index={index} key={index} updateSingleSong={updateSingleSong} />;
       })}
     </div>
   );

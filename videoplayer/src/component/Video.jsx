@@ -1,12 +1,9 @@
 import { useRef } from "react";
 
-const Video = ({ videoPath, index }) => {
+const Video = ({ videoPath, index, updateSingleSong }) => {
   let videoRef = useRef([]);
-  console.log(index);
-  console.log(videoPath);
   let playVideo = () => {
     videoRef.current[index].play();
-    console.log(videoRef);
   };
   let pauseVideo = () => {
     videoRef.current[index].pause();
@@ -16,10 +13,11 @@ const Video = ({ videoPath, index }) => {
       src={videoPath}
       ref={(element) => {
         videoRef.current[index] = element;
-        console.log(element)
       }}
+      onClick={() => updateSingleSong(videoPath)}
       onMouseEnter={playVideo}
       onMouseLeave={pauseVideo}
+      muted
     ></video>
   );
 };
