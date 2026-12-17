@@ -1,9 +1,11 @@
-import Form from "./controlledforms/Form";
+import CheckBoxAndRadio from "./controlledforms/CheckBoxAndRadio";
+// import Form from "./controlledforms/Form";
 
 const App = () => {
   return (
     <div>
-      <Form />
+      {/* <Form /> */}
+      <CheckBoxAndRadio />
     </div>
   );
 };
