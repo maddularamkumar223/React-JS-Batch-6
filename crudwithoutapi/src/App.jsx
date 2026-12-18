@@ -13,13 +13,23 @@ const App = () => {
     let filterCourseCourses = courses.filter((value) => value.id != id);
     setCourses(filterCourseCourses);
   };
+
+  let updateCourseDetails = (data) => {
+    setCourses((prev) => {
+      return prev.map((course) => (course.id === data.id ? data : course));
+    });
+  };
   return (
     <section>
       <article>
         <AddCourse updateCourses={updateCourses} />
       </article>
       <article>
-        <DisplayCourses courses={courses} deleteCourse={deleteCourse} />
+        <DisplayCourses
+          courses={courses}
+          deleteCourse={deleteCourse}
+          updateCourseDetails={updateCourseDetails}
+        />
       </article>
     </section>
   );
