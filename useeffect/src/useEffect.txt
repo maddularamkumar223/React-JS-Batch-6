@@ -1,0 +1,28 @@
+useEffect():
+    It is a hook.
+    This hook is used to create the lifecycle methods in the function based component.
+    This is used for api calls, update the state with props,...
+
+    syntax: useEffect(function,dependencies)
+
+
+    1. render():
+        useEffect(()=>{
+            //code
+        })
+
+    2. componentDidMount
+
+        useEffect(()=>{
+            //code
+        },[])
+
+    3. componentDidUpdate
+        useEffect(()=>{
+            //code
+        },[state,pops,value,...])
+
+    4. componentWillUnmount
+        useEffect(()=>{
+            return //code
+        },[])
