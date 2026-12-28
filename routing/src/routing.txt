@@ -1,0 +1,4 @@
+Routing
+
+    It is used to redirect from one component to another component.
+    We need to install the react-router-dom library to utilize the routing in the react js
