@@ -1,0 +1,17 @@
+{
+  "products": [
+    {
+      "productName": "Mobile",
+      "productPrice": "50000",
+      "productRating": "5",
+      "id": "D8ahnl4YwyI"
+    },
+    {
+      "productName": "Shirt",
+      "productPrice": "2000",
+      "productRating": "5",
+      "id": "r9WG3Zd6nfw"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

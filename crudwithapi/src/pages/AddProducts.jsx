@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import InputField from "../componets/InputField";
+import { productContext } from "../Utilities";
 
 const AddProducts = () => {
   let [productDetails, setProductDetails] = useState({
@@ -7,6 +8,9 @@ const AddProducts = () => {
     productPrice: "",
     productRating: "",
   });
+
+  let { addProduct, status, message, handleStatusAndMessage } =
+    useContext(productContext);
 
   let { productName, productRating, productPrice } = productDetails;
   let formData = [
@@ -38,12 +42,20 @@ const AddProducts = () => {
   let handleSubmit = (e) => {
     e.preventDefault();
     console.log(productDetails);
+    addProduct(productDetails);
     setProductDetails({
       productName: "",
       productPrice: "",
       productRating: "",
     });
   };
+
+  useEffect(() => {
+    if (status === 201) {
+      alert(message);
+      handleStatusAndMessage();
+    }
+  }, [status]);
   return (
     <form onSubmit={handleSubmit}>
       {formData.map((value) => {
