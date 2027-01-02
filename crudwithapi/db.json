@@ -1,16 +1,16 @@
 {
   "products": [
     {
-      "productName": "Mobile",
+      "productName": "Mobile Phone 1",
       "productPrice": "50000",
-      "productRating": "5",
-      "id": "D8ahnl4YwyI"
+      "productRating": "4.5",
+      "id": "sKVdLBk0e-k"
     },
     {
       "productName": "Shirt",
       "productPrice": "2000",
-      "productRating": "5",
-      "id": "r9WG3Zd6nfw"
+      "productRating": "4",
+      "id": "iKbwFLp79BM"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

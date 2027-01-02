@@ -1,13 +1,18 @@
-import React, { useContext, useEffect } from "react";
+import { useContext, useEffect } from "react";
 import { productContext } from "../Utilities";
 import { Link } from "react-router-dom";
 
 const Homepage = () => {
-  let { fetchProducts, products, deleteProduct } = useContext(productContext);
-  console.log(products);
+  let { fetchProducts, products, deleteProduct, status } =
+    useContext(productContext);
   useEffect(() => {
     fetchProducts();
   }, []);
+  useEffect(() => {
+    if (status === 200) {
+      fetchProducts();
+    }
+  }, [status]);
 
   {
     products === null && <h1>Loading....</h1>;
@@ -20,7 +25,9 @@ const Homepage = () => {
             <p>Product Name: {value.productName}</p>
             <p>Product Price: {value.productPrice}</p>
             <p>Product Rating: {value.productRating}</p>
-            <button>Add To Cart</button>
+            <Link to="/addProducts" state={value}>
+              Edit
+            </Link>
             <button
               onClick={() => {
                 deleteProduct(value.id);

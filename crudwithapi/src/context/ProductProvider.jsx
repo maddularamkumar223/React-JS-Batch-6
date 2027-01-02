@@ -61,6 +61,26 @@ const ProductProvider = ({ children }) => {
       console.log(error);
     }
   };
+
+  let updateProduct = async (data,id) => {
+    try {
+      let response = await fetch(`${BASE_URL}/products/${id}`, {
+        method: "PUT",
+        headers: {
+          "content-type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+
+      setDetails({
+        ...details,
+        status: response.status,
+        message: "Product Updated",
+      });
+    } catch (error) {
+      console.log(error);
+    }
+  };
   return (
     <productContext.Provider
       value={{
@@ -71,6 +91,7 @@ const ProductProvider = ({ children }) => {
         deleteProduct,
         handleStatusAndMessage,
         fetchProducts,
+        updateProduct
       }}
     >
       {children}
